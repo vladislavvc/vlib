@@ -1,0 +1,35 @@
+{
+  "format": "minecraft-title",
+  "version": 9,
+  "lines": [
+    {
+      "text": "vlib",
+      "font": "boxy",
+      "depth": 18,
+      "texture": "flat_coloured",
+      "customBorder": true,
+      "borderColour": "#0c0c12",
+      "fade": true
+    },
+    {
+      "text": "camera framework",
+      "font": "minecraft-ten",
+      "type": "small",
+      "scaleX": 0.5,
+      "scaleY": 0.5,
+      "linkScale": 1,
+      "scaleOutline": true,
+      "terminators": true,
+      "texture": "flat_coloured",
+      "overlayMode": "custom",
+      "colour": "#86b9ed",
+      "customBorder": true,
+      "borderColour": "#0d1112"
+    }
+  ],
+  "camera": {
+    "pitch": 20.8,
+    "tilt": -2.8,
+    "fov": 51.5
+  }
+}

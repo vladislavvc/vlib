@@ -1,0 +1,34 @@
+{
+  "clock": "minecraft:overworld",
+  "period_ticks": 192000,
+  "tracks": {
+    "minecraft:visual/fog_start_distance": {
+      "ease": "linear",
+      "modifier": "override",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": -100000.0
+        },
+        {
+          "ticks": 192000,
+          "value": -900000.0
+        }
+      ]
+    },
+    "minecraft:visual/sunrise_sunset_color": {
+      "ease": "constant",
+      "modifier": "override",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": "#00000000"
+        },
+        {
+          "ticks": 192000,
+          "value": "#00000000"
+        }
+      ]
+    }
+  }
+}

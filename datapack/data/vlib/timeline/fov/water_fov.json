@@ -1,0 +1,27 @@
+{
+  "clock": "vlib:fov/water_fov",
+  "tracks": {
+    "minecraft:visual/water_fog_start_distance": {
+      "ease": "linear",
+      "modifier": "override",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": -8.0
+        },
+        {
+          "ticks": 9,
+          "value": -8.0
+        },
+        {
+          "ticks": 10,
+          "value": -1001.0
+        },
+        {
+          "ticks": 1799,
+          "value": -1179.9
+        }
+      ]
+    }
+  }
+}

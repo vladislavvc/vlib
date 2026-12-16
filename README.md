@@ -3,7 +3,7 @@
 <img src="docs/logo.png" alt="vlib" width="560">
 
 **FOV · Roll · Shake · View lock**<br>
-Vanilla Minecraft 26.3, data pack + resource pack, no mods
+Vanilla Minecraft 26.4, data pack + resource pack, no mods
 
 [Русский](#русский) · [English](#english)
 
@@ -19,13 +19,13 @@ Vanilla Minecraft 26.3, data pack + resource pack, no mods
 
 ## Русский
 
-Лёгкий фреймворк камеры для ванильного Minecraft 26.3: **FOV**, **Roll** (крен), **Shake** (покачивание и удары) и **замок взгляда**. Датапак и ресурспак, без модов.
+Лёгкий фреймворк камеры для ванильного Minecraft 26.4: **FOV**, **Roll** (крен), **Shake** (покачивание и удары) и **замок взгляда**. Датапак и ресурспак, без модов.
 
 ### Установка
 - скачайте `vlib-datapack.zip` и `vlib-resourcepack.zip` из [Releases](../../releases) (или возьмите папки `datapack` и `resourcepack` из репозитория);
 - датапак положите в `datapacks` мира;
 - ресурспак положите в `resourcepacks` и включите;
-- версии: Minecraft 26.3, pack_format ресурспака 97, датапака 121.
+- версии: Minecraft 26.4 (Vulkan), pack_format ресурспака 104, датапака 129.
 
 ### Команды
 
@@ -61,6 +61,8 @@ Vanilla Minecraft 26.3, data pack + resource pack, no mods
 |---|---|
 | `function vlib:view/lock` | мир рисуется с фиксированного направления, что бы ни делала голова |
 | `function vlib:view/unlock` | обратно |
+| `execute as <text_display> run function vlib:view/see_through/add` | текст `see_through` этого дисплея тоже закрепляется |
+| `execute as <text_display> run function vlib:view/see_through/remove` | обратно |
 
 Направление задаётся `VLIB_LOCK_YAW` и `VLIB_LOCK_PITCH` в `assets/vlib/shaders/include/view_lock.glsl` (по умолчанию 0 и 0).
 
@@ -90,7 +92,7 @@ Vanilla Minecraft 26.3, data pack + resource pack, no mods
 - Шейдеру приходится перезаписывать ванильные файлы неба, светил и звёзд, иначе при повороте камеры будут артефакты (см. раздел выше).
 - В рыхлом снегу, лаве, при слепоте, тьме и тумане босса эффекты камеры не работают: shake, замок, FOV и roll. Эти состояния полностью перезаписывают туман, через который идут данные.
 - Эффекты камеры общие для всех игроков: канал один на мир.
-- При замке взгляда рука и предмет во второй руке двигаются с настоящей головой, пока их лучше скрывать. Текст `see_through` (text display с `see_through:1b`) не закрепляется: в его проходе нет тумана.
+- При замке взгляда рука и предмет во второй руке двигаются с настоящей головой, пока их лучше скрывать. Текст `see_through` (text display с `see_through:1b`) закрепляется, только если дисплей добавлен через `vlib:view/see_through/add`: в его проходе нет тумана, поэтому пока замок включён, vlib ставит дисплею `text_opacity` 253 (метка для шейдера), а после возвращает 255. Такой дисплей должен быть непрозрачным, FOV и крен к нему не применяются, фон лучше убрать (`background:0`), он не закрепляется. Ники игроков сквозь стены не закрепляются.
 
 Если у вас есть идеи, как обойти эти ограничения, пишите в issues или присылайте PR, буду рад.
 
@@ -101,13 +103,13 @@ Vanilla Minecraft 26.3, data pack + resource pack, no mods
 
 ## English
 
-A lightweight camera framework for vanilla Minecraft 26.3: **FOV**, **Roll**, **Shake** and a **view lock**. A data pack and a resource pack, no mods.
+A lightweight camera framework for vanilla Minecraft 26.4: **FOV**, **Roll**, **Shake** and a **view lock**. A data pack and a resource pack, no mods.
 
 ### Install
 - grab `vlib-datapack.zip` and `vlib-resourcepack.zip` from [Releases](../../releases) (or the `datapack` and `resourcepack` folders from the repo)
 - put the data pack into the world's `datapacks` folder
 - put the resource pack into `resourcepacks` and enable it
-- built for Minecraft 26.3, resource pack format 97, data pack format 121
+- built for Minecraft 26.4 (Vulkan), resource pack format 104, data pack format 129
 
 ### Commands
 
@@ -143,6 +145,8 @@ A lightweight camera framework for vanilla Minecraft 26.3: **FOV**, **Roll**, **
 |---|---|
 | `function vlib:view/lock` | the world is drawn from a fixed direction, whatever the head does |
 | `function vlib:view/unlock` | back to normal |
+| `execute as <text_display> run function vlib:view/see_through/add` | this display's `see_through` text is locked too |
+| `execute as <text_display> run function vlib:view/see_through/remove` | back to normal |
 
 The direction is `VLIB_LOCK_YAW` and `VLIB_LOCK_PITCH` in `assets/vlib/shaders/include/view_lock.glsl` (0 and 0 by default).
 
@@ -172,7 +176,7 @@ If your pack overrides `fog.glsl`, `projection.glsl`, `dynamictransforms.glsl`, 
 - The pack has to overwrite the vanilla sky, sun, moon and star files, otherwise they glitch when the camera turns (see above).
 - In powder snow, lava, blindness, darkness and boss fog the camera effects don't work: shake, lock, FOV and roll. Those states overwrite the fog the data goes through.
 - Camera effects are shared by every player: there's one channel per world.
-- With the view lock on, the first person hand and the offhand item move with the real head, hide them for now. `see_through` text (text displays with `see_through:1b`) isn't locked, its pass has no fog.
+- With the view lock on, the first person hand and the offhand item move with the real head, hide them for now. `see_through` text (text displays with `see_through:1b`) is locked only on displays added with `vlib:view/see_through/add`: its pass has no fog, so while the lock is on vlib sets their `text_opacity` to 253 (the mark the shader reads) and back to 255 after. Keep such displays fully opaque; FOV and roll don't apply to them, and their background isn't locked, so `background:0` is best. Player nametags seen through walls aren't locked.
 
 If you have ideas on how to get around any of these, open an issue or send a PR, I'd be glad to see them.
 

@@ -1,0 +1,19 @@
+{
+  "clock": "vlib:fov/snap",
+  "tracks": {
+    "minecraft:visual/fog_start_distance": {
+      "ease": "linear",
+      "modifier": "multiply",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 1.0
+        },
+        {
+          "ticks": 1,
+          "value": 1200000.0
+        }
+      ]
+    }
+  }
+}

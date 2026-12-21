@@ -1,0 +1,5 @@
+$time of vlib:fov/snap set $(s)
+$time of vlib:fov/fov_x set $(fx)
+$time of vlib:fov/roll_x set $(rx)
+$time of vlib:view/lock_m set $(c)
+$time of vlib:fov/denom set $(y)

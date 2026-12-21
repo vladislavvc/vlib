@@ -14,8 +14,7 @@ scoreboard players operation #shake_dy vlibfov = #shake_oy vlibfov
 scoreboard players operation #shake_dy vlibfov *= #minus_one vlibfov
 scoreboard players operation #shake_dp vlibfov = #shake_op vlibfov
 scoreboard players operation #shake_dp vlibfov *= #minus_one vlibfov
-execute store result storage vlib:shake y float 0.01 run scoreboard players get #shake_dy vlibfov
-execute store result storage vlib:shake p float 0.01 run scoreboard players get #shake_dp vlibfov
-execute as @a[gamemode=!spectator] rotated as @s run function vlib:shake/internal/turn with storage vlib:shake
 scoreboard players set #shake_oy vlibfov 0
 scoreboard players set #shake_op vlibfov 0
+execute unless score #shake_dy vlibfov matches 0 run function vlib:shake/internal/jerk
+execute if score #shake_dy vlibfov matches 0 unless score #shake_dp vlibfov matches 0 run function vlib:shake/internal/jerk

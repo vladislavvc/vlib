@@ -26,8 +26,14 @@ scoreboard players set #shake_wp vlibfov 0
 scoreboard players set #shake_wx vlibfov 0
 scoreboard players set #shake_wh vlibfov 0
 scoreboard players set #shake_wz vlibfov 0
-scoreboard players set #shake_oy vlibfov 0
-scoreboard players set #shake_op vlibfov 0
+scoreboard players set #shake_fr vlibfov 0
+scoreboard players set #shake_fy vlibfov 0
+scoreboard players set #shake_fp vlibfov 0
+scoreboard players set #shake_fx vlibfov 0
+scoreboard players set #shake_fh vlibfov 0
+scoreboard players set #shake_fz vlibfov 0
 scoreboard players set #shake_or vlibfov 0
 scoreboard players set #shake_cur vlibfov 0
+scoreboard players set #shake_oy vlibfov 0
+scoreboard players set #shake_op vlibfov 0
 execute if score #roll_on vlibfov matches 0 run scoreboard players set #snap_req vlibfov 1

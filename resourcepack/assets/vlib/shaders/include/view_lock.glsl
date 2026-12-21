@@ -24,6 +24,9 @@ vec2 vlib_angles(mat4 mv) {
     return vec2(degrees(atan(-f.x, f.z)), degrees(asin(clamp(-f.y, -1.0, 1.0))));
 }
 
+// Block breaking cracks (rendertype_crumbling) have no Globals block in their pipeline, they define
+// VLIB_NO_GLOBALS and skip the shake
+#ifndef VLIB_NO_GLOBALS
 #include <minecraft:globals.glsl>
 
 // Shake (vlib:shake/set): the head sway of players is drawn here, every frame. The datapack only sends the
@@ -64,6 +67,11 @@ vec2 vlib_sway() {
     return amount * vec2(vlib_wave(floor(vec3(383.0, 619.0, 977.0) * s + 0.5), vec3(1.3, 4.1, 2.2)),
                          vlib_wave(floor(vec3(431.0, 701.0, 1103.0) * s + 0.5), vec3(0.4, 2.9, 5.3)));
 }
+#else
+vec2 vlib_sway() {
+    return vec2(0.0);
+}
+#endif
 
 mat4 vlib_view_lock(mat4 mv) {
     if (!vlib_view_locked()) {

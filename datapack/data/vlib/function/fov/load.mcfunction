@@ -33,7 +33,8 @@ scoreboard players set #roll_current vlibfov 0
 scoreboard players set #roll_target vlibfov 0
 
 scoreboard players set #snap_req vlibfov 0
-scoreboard players set #ystate vlibfov 0
+scoreboard players set #sstate vlibfov 0
+scoreboard players set #snap_cd vlibfov 0
 scoreboard players set #out_f vlibfov 0
 scoreboard players set #out_r vlibfov 0
 scoreboard players set #out_wf vlibfov 0
@@ -54,5 +55,21 @@ time of vlib:fov/roll_x set 0
 time of vlib:fov/denom set 0
 time of vlib:fov/water_fov set 0
 time of vlib:fov/water_roll set 0
+time of vlib:view/lock_m pause
+time of vlib:fov/snap pause
+time of vlib:fov/snap set 0
+time of vlib:view/lock_m set 0
 function vlib:shake/internal/load
 execute unless score #vlock vlibfov matches 0..1 run scoreboard players set #vlock vlibfov 0
+execute unless score #lock_l vlibfov matches 0..32767 run scoreboard players set #lock_l vlibfov 16128
+scoreboard players set #out_l vlibfov -2
+scoreboard players set #out_c vlibfov 0
+scoreboard players set #lock_step vlibfov 900
+scoreboard players set #lock_yaws vlibfov 256
+scoreboard players set #c16 vlibfov 16
+scoreboard players set #c64 vlibfov 64
+scoreboard players set #c1024 vlibfov 1024
+scoreboard players set #c12000 vlibfov 12000
+scoreboard players set #c288000 vlibfov 288000
+execute unless data storage vlib:view yaw run data merge storage vlib:view {yaw:0.0f,pitch:0.0f}
+scoreboard players set #c100 vlibfov 100

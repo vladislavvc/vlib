@@ -50,8 +50,8 @@ Vanilla Minecraft 26.3, data pack + resource pack, no mods
 **Shake**
 | Команда | Что делает |
 |---|---|
-| `function vlib:shake/set {strength:1, speed:1}` | камера постоянно слегка плавает (сила 1 даёт около 0.6° крена и 0.4° качания головы, при скорости 1 одно качание длится около 3 с) |
-| `function vlib:shake/pulse {strength:3, time:10}` | удар: резкая дрожь, затухает за `time` тиков |
+| `function vlib:shake/set {strength:1, speed:1}` | камера постоянно слегка плавает (сила 1 даёт около 0.6° крена и 0.5° покачивания взгляда, при скорости 1 одно качание длится около 3 с). Покачивание взгляда рисует шейдер каждый кадр (голова и мышь не трогаются), датапак шлёт только силу, скорость и момент плавного входа или выхода. Без лока взгляда, у наблюдателя камеру катсцены качает `vlib:shake/camera` |
+| `function vlib:shake/pulse {strength:3, time:10}` | удар: резкая дрожь (крен и рывки головы через `rotate`, при замке только крен), затухает за `time` тиков |
 | `function vlib:shake/reset` | плавно погасить |
 | `function vlib:shake/stop` | оборвать сразу |
 | `function vlib:shake/camera` | то же покачивание для камеры катсцены: функция выполняется от сущности-камеры после того, как ей выставлена поза |
@@ -59,12 +59,14 @@ Vanilla Minecraft 26.3, data pack + resource pack, no mods
 **Замок взгляда**
 | Команда | Что делает |
 |---|---|
-| `function vlib:view/lock` | мир рисуется с фиксированного направления, что бы ни делала голова |
+| `function vlib:view/lock {yaw:<градусы>, pitch:<градусы>}` | мир рисуется с этого направления, что бы ни делала голова; повторный вызов переводит взгляд |
+| `function vlib:view/lock_here` | от сущности: залочить туда, куда она смотрит |
+| `function vlib:view/face` | от игрока: повернуть голову точно в залоченное направление |
 | `function vlib:view/unlock` | обратно |
 
-Направление задаётся `VLIB_LOCK_YAW` и `VLIB_LOCK_PITCH` в `assets/vlib/shaders/include/view_lock.glsl` (по умолчанию 0 и 0).
+Направление округляется до шага 360/256 = 1,40625° (pitch в пределах ±88,6°), округлённые углы лежат в storage `vlib:view` (`yaw`, `pitch`). Голову лучше сразу повернуть туда же через `vlib:view/face`: клиент не рисует чанки и сущности вне поля зрения настоящей головы. FOV, крен и shake работают и при замке, рука от первого лица не рисуется.
 
-Пример использования: меню с курсором. Взгляд залочен, картинка стоит на месте, а голова игрока при этом всё так же крутится мышью. Если каждый тик считывать поворот головы и сравнивать с прошлым тиком, разница и есть движение мыши, из неё получается курсор. Голову после этого можно вернуть обратно относительным `rotate`, чтобы она не уходила далеко.
+Пример использования: меню с курсором. Взгляд залочен, картинка стоит на месте, а голова игрока при этом всё так же крутится мышью. Если каждый тик считывать поворот головы и сравнивать с прошлым тиком, разница и есть движение мыши, из неё получается курсор. Голову после этого можно вернуть обратно относительным `rotate`, чтобы она не уходила далеко. Чтобы курсор шёл без задержки в тик, шейдер может прибавить ещё не прочитанное датапаком движение: `vlib_angles(VlibRawModelViewMat) - vlib_lock_angles()`.
 
 ### Как это работает
 Датапак пишет числа в дистанции тумана через world clocks и timelines, ресурспак читает их в шейдерах из блока Fog и строит из них матрицу проекции (FOV и крен), а при замке подменяет матрицу вида. Настоящий туман остаётся ванильным: перед расчётом тумана шейдеры подставляют обратно ванильные дистанции.
@@ -87,6 +89,7 @@ Vanilla Minecraft 26.3, data pack + resource pack, no mods
 ### Ограничения
 - **«Эффекты поля зрения» (FOV Effects) должны стоять на 100%**, иначе рука и мир разъедутся. Пока FOV vlib активен, эффекты поля зрения (бег, скорость, вода) визуально не работают: FOV задаётся абсолютно.
 - Гизмо мода Axiom остаются с исходными FOV и креном.
+- С Sodium мир рисуется, но блоки остаются без FOV, крена, замка и shake: шейдер террейна Sodium получает от игры только начало и конец тумана, а FOV и крен vlib передаются через другие поля. Небо, сущности и рука эффекты получают.
 - Шейдеру приходится перезаписывать ванильные файлы неба, светил и звёзд, иначе при повороте камеры будут артефакты (см. раздел выше).
 - В рыхлом снегу, лаве, при слепоте, тьме и тумане босса эффекты камеры не работают: shake, замок, FOV и roll. Эти состояния полностью перезаписывают туман, через который идут данные.
 - Эффекты камеры общие для всех игроков: канал один на мир.
@@ -132,8 +135,8 @@ A lightweight camera framework for vanilla Minecraft 26.3: **FOV**, **Roll**, **
 **Shake**
 | Command | What it does |
 |---|---|
-| `function vlib:shake/set {strength:1, speed:1}` | the camera keeps floating a little (strength 1 is about 0.6° of roll and 0.4° of head sway, speed 1 is one sway in about 3 s) |
-| `function vlib:shake/pulse {strength:3, time:10}` | a hit, fast jitter that fades out over `time` ticks |
+| `function vlib:shake/set {strength:1, speed:1}` | the camera keeps floating a little (strength 1 is about 0.6° of roll and 0.5° of view sway, speed 1 is one sway in about 3 s). The view sway is drawn by the shader every frame (the head and the mouse are left alone), the data pack only sends the strength, the speed and when it eases in or out. Not while the view is locked; for a spectator `vlib:shake/camera` sways the cutscene camera |
+| `function vlib:shake/pulse {strength:3, time:10}` | a hit, fast jitter (roll plus head jerks through `rotate`, only roll while the view is locked) that fades out over `time` ticks |
 | `function vlib:shake/reset` | fade out |
 | `function vlib:shake/stop` | cut it |
 | `function vlib:shake/camera` | the same sway for a cutscene camera: runs as the camera entity, after its pose is set |
@@ -141,12 +144,14 @@ A lightweight camera framework for vanilla Minecraft 26.3: **FOV**, **Roll**, **
 **View lock**
 | Command | What it does |
 |---|---|
-| `function vlib:view/lock` | the world is drawn from a fixed direction, whatever the head does |
+| `function vlib:view/lock {yaw:<degrees>, pitch:<degrees>}` | the world is drawn from that direction, whatever the head does; call it again to move the view |
+| `function vlib:view/lock_here` | as an entity: lock where it's looking |
+| `function vlib:view/face` | as a player: turn the head exactly to the locked direction |
 | `function vlib:view/unlock` | back to normal |
 
-The direction is `VLIB_LOCK_YAW` and `VLIB_LOCK_PITCH` in `assets/vlib/shaders/include/view_lock.glsl` (0 and 0 by default).
+The direction is rounded to steps of 360/256 = 1.40625° (pitch within ±88.6°), the rounded angles end up in storage `vlib:view` (`yaw`, `pitch`). Turn the head there too with `vlib:view/face`: the client skips chunks and entities outside the view of the real head. FOV, roll and shake keep working while locked, the first person hand isn't drawn.
 
-Example use: a menu with a cursor. The view is locked and the picture doesn't move, but the player's head still turns with the mouse. Read the head rotation every tick and compare it with the previous tick, the difference is the mouse movement, and that drives the cursor. The head can then be turned back with a relative `rotate` so it doesn't drift off.
+Example use: a menu with a cursor. The view is locked and the picture doesn't move, but the player's head still turns with the mouse. Read the head rotation every tick and compare it with the previous tick, the difference is the mouse movement, and that drives the cursor. The head can then be turned back with a relative `rotate` so it doesn't drift off. For a cursor without a tick of delay, a shader can add the movement the data pack hasn't read yet: `vlib_angles(VlibRawModelViewMat) - vlib_lock_angles()`.
 
 ### How it works
 The data pack writes numbers into fog distances through world clocks and timelines. The resource pack reads them back from the Fog block in the shaders and builds the projection from them (FOV and roll), and swaps the view matrix while the lock is on. Real fog stays vanilla, the shaders put the vanilla distances back before doing any fog math.
@@ -169,6 +174,7 @@ If your pack overrides `fog.glsl`, `projection.glsl`, `dynamictransforms.glsl`, 
 ### Limitations
 - **FOV Effects have to be at 100%**, otherwise the hand and the world drift apart. While the vlib FOV is on, FOV effects (sprinting, speed, water) don't show: the FOV is absolute.
 - Axiom gizmos keep the original FOV and roll.
+- With Sodium the world renders, but blocks don't get the FOV, roll, lock or shake: Sodium's terrain shader only gets the fog start and end from the game, and the vlib FOV and roll travel in other fields. The sky, entities and the hand do get them.
 - The pack has to overwrite the vanilla sky, sun, moon and star files, otherwise they glitch when the camera turns (see above).
 - In powder snow, lava, blindness, darkness and boss fog the camera effects don't work: shake, lock, FOV and roll. Those states overwrite the fog the data goes through.
 - Camera effects are shared by every player: there's one channel per world.

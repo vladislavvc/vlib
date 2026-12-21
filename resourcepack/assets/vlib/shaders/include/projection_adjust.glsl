@@ -19,6 +19,10 @@ mat4 vlib_projection() {
     if (abs(p[3][3]) > 0.001) {
         return p;
     }
+    // with the view locked the first person hand would follow the real head, so it isn't drawn at all
+    if (vlib_view_locked() && vlib_is_hand_projection(p)) {
+        return mat4(0.0);
+    }
     // the hand keeps its vanilla projection, unless there's no hand at all (spectator camera)
     if (!(vlib_air() && vlib_hand_off()) && vlib_is_hand_projection(p)) {
         return p;

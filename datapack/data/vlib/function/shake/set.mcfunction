@@ -8,3 +8,4 @@ execute if score #shake_speed vlibfov matches ..9 run scoreboard players set #sh
 execute if score #shake_speed vlibfov matches 1001.. run scoreboard players set #shake_speed vlibfov 1000
 function vlib:shake/internal/params
 function vlib:shake/internal/start
+function vlib:shake/internal/view_set

@@ -1,0 +1,19 @@
+{
+  "clock": "vlib:view/lock_m",
+  "tracks": {
+    "minecraft:visual/fog_start_distance": {
+      "ease": "linear",
+      "modifier": "add",
+      "keyframes": [
+        {
+          "ticks": 0,
+          "value": 0.0
+        },
+        {
+          "ticks": 100,
+          "value": -100000000.0
+        }
+      ]
+    }
+  }
+}

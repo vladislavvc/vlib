@@ -10,8 +10,12 @@ execute if score #shake_pleft vlibfov matches 1.. run scoreboard players operati
 execute if score #shake_pleft vlibfov matches 1.. run scoreboard players operation #shake_pe vlibfov /= #shake_plen vlibfov
 execute if score #shake_pleft vlibfov matches 1.. run scoreboard players remove #shake_pleft vlibfov 1
 execute store result score #shake_t vlibfov run random value -1000..1000
+scoreboard players operation #shake_fr vlibfov *= #shake_c3 vlibfov
+scoreboard players operation #shake_fr vlibfov += #shake_t vlibfov
+scoreboard players operation #shake_fr vlibfov /= #four vlibfov
+scoreboard players operation #shake_t vlibfov = #shake_fr vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_n vlibfov
-scoreboard players operation #shake_t vlibfov /= #c1000 vlibfov
+scoreboard players operation #shake_t vlibfov /= #shake_c377 vlibfov
 scoreboard players operation #shake_vr vlibfov *= #shake_d vlibfov
 scoreboard players operation #shake_vr vlibfov /= #c1000 vlibfov
 scoreboard players operation #shake_vr vlibfov += #shake_t vlibfov
@@ -29,8 +33,12 @@ scoreboard players operation #shake_t vlibfov = #shake_jr vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_pe vlibfov
 execute if score #shake_pe vlibfov matches 1.. run scoreboard players operation #shake_wr vlibfov += #shake_t vlibfov
 execute store result score #shake_t vlibfov run random value -1000..1000
+scoreboard players operation #shake_fy vlibfov *= #shake_c3 vlibfov
+scoreboard players operation #shake_fy vlibfov += #shake_t vlibfov
+scoreboard players operation #shake_fy vlibfov /= #four vlibfov
+scoreboard players operation #shake_t vlibfov = #shake_fy vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_n vlibfov
-scoreboard players operation #shake_t vlibfov /= #c1000 vlibfov
+scoreboard players operation #shake_t vlibfov /= #shake_c377 vlibfov
 scoreboard players operation #shake_vy vlibfov *= #shake_d vlibfov
 scoreboard players operation #shake_vy vlibfov /= #c1000 vlibfov
 scoreboard players operation #shake_vy vlibfov += #shake_t vlibfov
@@ -48,8 +56,12 @@ scoreboard players operation #shake_t vlibfov = #shake_jy vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_pe vlibfov
 execute if score #shake_pe vlibfov matches 1.. run scoreboard players operation #shake_wy vlibfov += #shake_t vlibfov
 execute store result score #shake_t vlibfov run random value -1000..1000
+scoreboard players operation #shake_fp vlibfov *= #shake_c3 vlibfov
+scoreboard players operation #shake_fp vlibfov += #shake_t vlibfov
+scoreboard players operation #shake_fp vlibfov /= #four vlibfov
+scoreboard players operation #shake_t vlibfov = #shake_fp vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_n vlibfov
-scoreboard players operation #shake_t vlibfov /= #c1000 vlibfov
+scoreboard players operation #shake_t vlibfov /= #shake_c377 vlibfov
 scoreboard players operation #shake_vp vlibfov *= #shake_d vlibfov
 scoreboard players operation #shake_vp vlibfov /= #c1000 vlibfov
 scoreboard players operation #shake_vp vlibfov += #shake_t vlibfov
@@ -67,8 +79,12 @@ scoreboard players operation #shake_t vlibfov = #shake_jp vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_pe vlibfov
 execute if score #shake_pe vlibfov matches 1.. run scoreboard players operation #shake_wp vlibfov += #shake_t vlibfov
 execute store result score #shake_t vlibfov run random value -1000..1000
+scoreboard players operation #shake_fx vlibfov *= #shake_c3 vlibfov
+scoreboard players operation #shake_fx vlibfov += #shake_t vlibfov
+scoreboard players operation #shake_fx vlibfov /= #four vlibfov
+scoreboard players operation #shake_t vlibfov = #shake_fx vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_n vlibfov
-scoreboard players operation #shake_t vlibfov /= #c1000 vlibfov
+scoreboard players operation #shake_t vlibfov /= #shake_c377 vlibfov
 scoreboard players operation #shake_vx vlibfov *= #shake_d vlibfov
 scoreboard players operation #shake_vx vlibfov /= #c1000 vlibfov
 scoreboard players operation #shake_vx vlibfov += #shake_t vlibfov
@@ -86,8 +102,12 @@ scoreboard players operation #shake_t vlibfov = #shake_jx vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_pe vlibfov
 execute if score #shake_pe vlibfov matches 1.. run scoreboard players operation #shake_wx vlibfov += #shake_t vlibfov
 execute store result score #shake_t vlibfov run random value -1000..1000
+scoreboard players operation #shake_fh vlibfov *= #shake_c3 vlibfov
+scoreboard players operation #shake_fh vlibfov += #shake_t vlibfov
+scoreboard players operation #shake_fh vlibfov /= #four vlibfov
+scoreboard players operation #shake_t vlibfov = #shake_fh vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_n vlibfov
-scoreboard players operation #shake_t vlibfov /= #c1000 vlibfov
+scoreboard players operation #shake_t vlibfov /= #shake_c377 vlibfov
 scoreboard players operation #shake_vh vlibfov *= #shake_d vlibfov
 scoreboard players operation #shake_vh vlibfov /= #c1000 vlibfov
 scoreboard players operation #shake_vh vlibfov += #shake_t vlibfov
@@ -105,8 +125,12 @@ scoreboard players operation #shake_t vlibfov = #shake_jh vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_pe vlibfov
 execute if score #shake_pe vlibfov matches 1.. run scoreboard players operation #shake_wh vlibfov += #shake_t vlibfov
 execute store result score #shake_t vlibfov run random value -1000..1000
+scoreboard players operation #shake_fz vlibfov *= #shake_c3 vlibfov
+scoreboard players operation #shake_fz vlibfov += #shake_t vlibfov
+scoreboard players operation #shake_fz vlibfov /= #four vlibfov
+scoreboard players operation #shake_t vlibfov = #shake_fz vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_n vlibfov
-scoreboard players operation #shake_t vlibfov /= #c1000 vlibfov
+scoreboard players operation #shake_t vlibfov /= #shake_c377 vlibfov
 scoreboard players operation #shake_vz vlibfov *= #shake_d vlibfov
 scoreboard players operation #shake_vz vlibfov /= #c1000 vlibfov
 scoreboard players operation #shake_vz vlibfov += #shake_t vlibfov
@@ -124,18 +148,19 @@ scoreboard players operation #shake_t vlibfov = #shake_jz vlibfov
 scoreboard players operation #shake_t vlibfov *= #shake_pe vlibfov
 execute if score #shake_pe vlibfov matches 1.. run scoreboard players operation #shake_wz vlibfov += #shake_t vlibfov
 scoreboard players operation #shake_or vlibfov = #shake_wr vlibfov
-scoreboard players operation #shake_or vlibfov /= #shake_c8333 vlibfov
-scoreboard players operation #shake_t vlibfov = #shake_wy vlibfov
+scoreboard players operation #shake_or vlibfov /= #shake_c833 vlibfov
+scoreboard players operation #shake_t vlibfov = #shake_jy vlibfov
+scoreboard players operation #shake_t vlibfov *= #shake_pe vlibfov
 scoreboard players operation #shake_t vlibfov /= #shake_c1250 vlibfov
 scoreboard players operation #shake_dy vlibfov = #shake_t vlibfov
 scoreboard players operation #shake_dy vlibfov -= #shake_oy vlibfov
 scoreboard players operation #shake_oy vlibfov = #shake_t vlibfov
-scoreboard players operation #shake_t vlibfov = #shake_wp vlibfov
+scoreboard players operation #shake_t vlibfov = #shake_jp vlibfov
+scoreboard players operation #shake_t vlibfov *= #shake_pe vlibfov
 scoreboard players operation #shake_t vlibfov /= #shake_c1250 vlibfov
 scoreboard players operation #shake_dp vlibfov = #shake_t vlibfov
 scoreboard players operation #shake_dp vlibfov -= #shake_op vlibfov
 scoreboard players operation #shake_op vlibfov = #shake_t vlibfov
-execute store result storage vlib:shake y float 0.01 run scoreboard players get #shake_dy vlibfov
-execute store result storage vlib:shake p float 0.01 run scoreboard players get #shake_dp vlibfov
-execute as @a[gamemode=!spectator] rotated as @s run function vlib:shake/internal/turn with storage vlib:shake
+execute unless score #shake_dy vlibfov matches 0 run function vlib:shake/internal/jerk
+execute if score #shake_dy vlibfov matches 0 unless score #shake_dp vlibfov matches 0 run function vlib:shake/internal/jerk
 execute if score #shake_cur vlibfov matches 0 if score #shake_target vlibfov matches 0 if score #shake_pleft vlibfov matches ..0 run function vlib:shake/internal/end

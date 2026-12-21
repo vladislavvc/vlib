@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "dev.vladislavvc.vlibsodium.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ShaderChunkRendererMixin",
+    "DefaultChunkRendererMixin",
+    "ShaderManagerMixin",
+    "UniformBufferManagerMixin",
+    "RenderSectionManagerMixin",
+    "ResourcePackScannerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

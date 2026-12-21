@@ -1,0 +1,3 @@
+The way this mod hooks into Sodium's terrain pipeline (adding a uniform block to its bind group
+and binding it when the chunks are drawn) follows Sodium Core Shader Support by LinusDev,
+https://github.com/lni-dev/SodiumCoreShaderSupport, licensed under the Apache License 2.0

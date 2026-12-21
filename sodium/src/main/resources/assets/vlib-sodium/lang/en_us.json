@@ -1,0 +1,5 @@
+{
+  "modmenu.summaryTranslation.vlib-sodium": "Vanilla terrain shaders from resource packs, running on Sodium",
+  "modmenu.descriptionTranslation.vlib-sodium": "Lets resource packs that change Minecraft's vanilla terrain shader work with Sodium.\n\nSodium still builds, culls and draws the chunks, but blocks are shaded by the pack's own terrain shader. Camera effects from vlib (FOV, roll, shake and the view lock) move the terrain together with entities and the sky.\n\nThere is nothing to set up. The mod turns itself on when the active resource pack changes core/terrain or the shader includes, and stays out of the way otherwise.",
+  "modmenu.vlib": "vlib on GitHub"
+}

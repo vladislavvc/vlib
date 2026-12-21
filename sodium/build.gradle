@@ -1,0 +1,61 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+def target = project.target
+def versions = { String key -> project.property("${target}.${key}") as String }
+def sourceDir = "src/v${target.replace('.', '')}"
+
+version = "${project.mod_version}+mc${target}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		name = "Modrinth"
+		url = "https://api.modrinth.com/maven"
+		content {
+			includeGroup "maven.modrinth"
+		}
+	}
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${versions('minecraft')}"
+	implementation "net.fabricmc:fabric-loader:${versions('loader')}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${versions('fabric')}"
+	implementation "maven.modrinth:sodium:${versions('sodium')}-fabric"
+}
+
+sourceSets {
+	main {
+		java.srcDir "${sourceDir}/java"
+		resources.srcDir "${sourceDir}/resources"
+	}
+}
+
+processResources {
+	def props = [version: project.version, minecraft_range: versions('range')]
+	inputs.properties props
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE")
+	from("NOTICE")
+}

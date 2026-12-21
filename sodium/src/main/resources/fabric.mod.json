@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "vlib-sodium",
+  "version": "${version}",
+  "name": "vlib for Sodium",
+  "description": "Makes Sodium draw terrain with a resource pack's vanilla terrain shader, so vlib's FOV, roll, shake and view lock move the world together with everything else",
+  "authors": ["vladislavvc"],
+  "contact": {
+    "homepage": "https://github.com/vladislavvc/vlib",
+    "sources": "https://github.com/vladislavvc/vlib",
+    "issues": "https://github.com/vladislavvc/vlib/issues"
+  },
+  "license": "MIT-0",
+  "icon": {
+    "32": "assets/vlib-sodium/icon_32.png",
+    "512": "assets/vlib-sodium/icon_512.png"
+  },
+  "environment": "client",
+  "mixins": ["vlibsodium.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "${minecraft_range}",
+    "java": ">=25",
+    "sodium": ">=0.9.2"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.vlib": "https://github.com/vladislavvc/vlib"
+      }
+    }
+  }
+}
